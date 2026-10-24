@@ -1,7 +1,7 @@
 # OpenCiv3
 
 > [!IMPORTANT]
-> **openciv3android** is an unofficial Android port of OpenCiv3 (touch controls, German translation), built on OpenCiv3's `Development` branch and not made or endorsed by the OpenCiv3 team. See [android-port/README.md](android-port/README.md) for what it changes and how to build it, and report its problems here, not upstream.
+> **openciv3android** is an unofficial Android port of OpenCiv3 (touch controls, German translation), built on OpenCiv3's `Development` branch and not made or endorsed by the OpenCiv3 team. Download the APK and the game data from [Releases](https://github.com/olivergrosche/openciv3android/releases); see [android-port/README.md](android-port/README.md) for what it changes and how to build it, and report its problems here, not upstream.
 
 **OpenCiv3** (formerly known by the codename "C7") is an open-source, cross-platform, mod-oriented, modernized reimagining of _Civilization III_ by the fan community. Built with the Godot Engine and C#, it has capabilities inspired by the best of the 4X genre and lessons learned from modding Civ3. Our vision is to make Civ3 as it could have been, rebuilt for today's modders and players: removing arbitary limits, fixing broken features, expanding mod capabilities, and supporting modern graphics and platforms. A game that can go beyond C3C but retain all of its gameplay and content.
 
