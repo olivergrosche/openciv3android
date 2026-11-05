@@ -57,8 +57,8 @@ public partial class TemporaryPopup : Label {
 		return customTheme;
 	}
 
-	public static void Show(Node parent, string msg, Vector2 rootPosition) {
-		TemporaryPopup popup = new(msg, 2);
+	public static void Show(Node parent, string msg, Vector2 rootPosition, float durationInSec = 2) {
+		TemporaryPopup popup = new(msg, durationInSec);
 		popup.SetPosition(rootPosition);
 		parent.AddChild(popup);
 

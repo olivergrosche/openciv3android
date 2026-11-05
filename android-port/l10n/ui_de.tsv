@@ -207,6 +207,8 @@ Zoom to city	Zur Stadt zoomen
 {0} turns of anarchy left	Noch {0} Runden Anarchie
 {0} will riot! Are you sure?	In {0} wird es Unruhen geben! Sind Sie sicher?
 {0}/turn	{0}/Runde
+{0} can enter {1} only by road.	{0} kann {1} nur über eine Straße betreten.
+{0} is impassable.	{0} ist unpassierbar.
 # Added for the Development branch ("0.3 Dutch 2"): new popups, advisors, game views, preferences.
 {0}  {1} Gold ({2} per turn)	{0}  {1} Gold ({2} pro Runde)
 -{0}: Science\n-{1}: Entertainment\n-{2}: Corruption\n-{3}: Maintenance\n-{4}: Unit costs\n-{5}: To other civs	-{0}: Wissenschaft\n-{1}: Unterhaltung\n-{2}: Korruption\n-{3}: Unterhalt\n-{4}: Einheitenkosten\n-{5}: An andere Zivilisationen
@@ -246,6 +248,7 @@ Learn more at OpenCiv3.org	Mehr auf OpenCiv3.org
 Not Implemented yet :/	Noch nicht umgesetzt :/
 No unit options available yet.	Noch keine Einheitenoptionen verfügbar.
 No information available	Keine Informationen verfügbar
+No route for {0} to this tile.\nWithout a road it cannot enter: {1}	Kein Weg für {0} dorthin.\nOhne Straße nicht betretbar: {1}
 Name:	Name:
 Name: 	Name:
 Abandon City	Stadt aufgeben

@@ -1575,6 +1575,7 @@ public partial class Game : Node {
 		}
 
 		if (info.moveCost == -1) {
+			ExplainBlockedMove(info.destinationTile);
 			return;
 		}
 
@@ -1593,6 +1594,46 @@ public partial class Game : Node {
 				new MsgSetUnitPath(CurrentlySelectedUnit.id, info.path).send();
 			}
 		});
+	}
+
+	// A move that the terrain forbids used to do nothing at all, which looks like a bug, above all on a touch screen
+	// without a hover cursor. Some scenarios (Giant Earth) give settlers and ancient soldiers the Civ3 "wheeled"
+	// ability and close forest, desert, mountains etc. to such units unless a road leads in, so say that. The message
+	// names terrain and roads, not wheels: a settler has none.
+	private void ExplainBlockedMove(Tile destination) {
+		MapUnit unit = CurrentlySelectedUnit;
+		if (destination == null || destination == Tile.NONE || unit == null || unit == MapUnit.NONE || unit.location == destination) {
+			return;
+		}
+
+		string message = null;
+		EngineStorage.ReadGameData((GameData gameData) => {
+			bool landUnit = unit.IsLandUnit();
+			if (!controller.HasExploredTile(destination) || landUnit != destination.IsLand()) {
+				return;
+			}
+
+			TerrainType terrain = destination.overlayTerrainType;
+			string unitName = L.T(unit.unitType.name);
+			if (terrain.impassable) {
+				message = L.F("{0} is impassable.", L.T(terrain.DisplayName));
+			} else if (destination.IsImpassableTo(unit.unitType)) {
+				message = L.F("{0} can enter {1} only by road.", unitName, L.T(terrain.DisplayName));
+			} else if (destination.continent == unit.location.continent) {
+				List<string> closed = gameData.terrainTypes
+					.Where(t => t.isWater() != landUnit && t.impassableTo.Keys.Any(unit.unitType.flags.Contains))
+					.Select(t => L.T(t.DisplayName))
+					.Distinct()
+					.ToList();
+				if (closed.Count > 0) {
+					message = L.F("No route for {0} to this tile.\nWithout a road it cannot enter: {1}", unitName, string.Join(", ", closed));
+				}
+			}
+		});
+
+		if (message != null) {
+			TemporaryPopup.Show(this, message, mapView.screenLocationOfTile(destination, true), 4);
+		}
 	}
 
 	private void MaybeDeclareWar(Player player, Action callback) {
