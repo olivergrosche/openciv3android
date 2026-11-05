@@ -2,7 +2,7 @@
 
 An unofficial Android port of [OpenCiv3](https://github.com/C7-Game/OpenCiv3), made for a tablet and a Pixel phone. The app is called "OpenCiv3 Android" (`io.github.olivergrosche.openciv3android`).
 
-This branch is OpenCiv3's `Development` branch with the changes needed for an Android build:
+This branch is the OpenCiv3 release 0.3 Dutch 2 (tag `v0.3-dutch-2`) with the changes needed for an Android build:
 - touch controls;
 - a German translation;
 - a fix for scenario imports;
@@ -16,7 +16,7 @@ Updating to a newer upstream version: see [UPDATING.md](UPDATING.md).
 
 ## Repository
 
-- Branch `android`: upstream `Development` plus a few commits:
+- Branch `android`: upstream tag `v0.3-dutch-2` plus a few commits:
   - scenario import fixes in the engine;
   - the Android port;
   - the German translation;
@@ -130,7 +130,11 @@ The import writes the art mappings of the scenario's `PediaIcons.txt` into the J
 ```
 dotnet run --project android-port/tools/BiqImportTest -c Release -- "<Civ3>/Conquests/Scenarios/Giant Earth.biq" "<Civ3>" C7/Lua "android-port/out/scenarios/Giant Earth.json"
 sed -i 's/"defaultName": "Musketmanny"/"defaultName": "Musketman"/' "android-port/out/scenarios/Giant Earth.json"
+mv "android-port/out/scenarios/Giant Earth.json" "android-port/out/scenarios/Giant Earth (original rules).json"
+python android-port/scripts/giant-earth-standard-movement.py "android-port/out/scenarios/Giant Earth (original rules).json" "android-port/out/scenarios/Giant Earth.json"
 ```
+
+The last two commands give the release file the movement rules of standard Civ3. The scenario makes settlers, scouts and all ancient foot and mounted units "wheeled" and closes forest, desert, tundra, flood plain, mountains, jungle, marsh and volcano to wheeled units without a road. A settler then cannot step into a forest. The script keeps the ability only on the units that standard Civ3 makes wheeled (chariots, catapults) and on the Galley, which the scenario keeps on the coast that way. It also converts saves of games that were started with the original rules. The game says why such a move is refused ("Settler can enter Forest only by road").
 
 The import itself needs the original download's `Giant Earth` folder (for its `PediaIcons.txt`) and `Conquests/conquests.biq` in `<Civ3>`. Neither the folder nor any Civ3 file goes into the release.
 

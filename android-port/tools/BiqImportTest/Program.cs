@@ -2,6 +2,7 @@
 // starting the game: dotnet run -- <scenario.biq> <Civ3 folder> <C7/Lua folder> [out.json]
 // With out.json it also saves the imported scenario in OpenCiv3's own format, which "Load Scenario" opens like a .biq
 // (without needing Conquests/conquests.biq). The Civilopedia text is not saved; the game reads it from Civ3.
+// An OpenCiv3 save (.json) works in place of the .biq, to check that a save still loads after an upstream update.
 using System;
 using System.IO;
 using System.Linq;
@@ -21,7 +22,7 @@ class Program {
 	static int Main(string[] args) {
 		string biq = args[0], civ3 = args[1], lua = args[2];
 		var start = DateTime.Now;
-		SaveGame save = ImportCiv3.ImportBiq(biq, Path.Combine(civ3, "Conquests", "conquests.biq"),
+		SaveGame save = C7Engine.SaveManager.LoadSave(biq, Path.Combine(civ3, "Conquests", "conquests.biq"),
 			s => { string p = FindText(civ3, s, "PediaIcons.txt"); Console.WriteLine($"PediaIcons for '{s}': {p}"); return p; },
 			s => FindText(civ3, s, "Civilopedia.txt"));
 		Console.WriteLine($"imported in {(DateTime.Now - start).TotalMilliseconds:F0} ms");
@@ -40,7 +41,9 @@ class Program {
 			Console.WriteLine($"{p.civilization.name} knows: " + string.Join(", ", p.knownTechs.Select(id => data.techs.Find(t => t.id == id)?.Name)));
 		}
 		Tech trash = data.techs.Find(t => t.Name == "Trashcan");
-		Console.WriteLine($"Trashcan era={trash?.EraCivilopediaName} cost={trash?.Cost} known by {data.players.Count(p => p.knownTechs.Contains(trash.id))} players");
+		if (trash != null) {
+			Console.WriteLine($"Trashcan era={trash.EraCivilopediaName} cost={trash.Cost} known by {data.players.Count(p => p.knownTechs.Contains(trash.id))} players");
+		}
 		return 0;
 	}
 }

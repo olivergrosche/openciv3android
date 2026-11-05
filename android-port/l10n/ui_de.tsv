@@ -279,7 +279,7 @@ To Win	Zum Sieg
 Top Rival	Stärkster Rivale
 Map Options	Kartenoptionen
 Preferences (Ctrl-P)	Einstellungen (Strg+P)
-Show Grid (Ctrl+G): {0}	Raster anzeigen (Strg+G): {0}
+Show Grid (Ctrl-G): {0}	Raster anzeigen (Strg+G): {0}
 On	Ein
 Off	Aus
 Dawn of Civilization	Anbruch der Zivilisation
@@ -348,3 +348,11 @@ Close	Schließen
 Loading the game …	Spiel wird geladen …
 Loading the scenario …	Szenario wird geladen …
 Saving the game …	Spiel wird gespeichert …
+# Added for the release "0.3 Dutch 2": game menu hotkeys and the retire question.
+Load Game (Ctrl-L)	Spiel laden (Strg+L)
+Save Game (Ctrl-S)	Spiel speichern (Strg+S)
+Retire (Ctrl-Q)	Zurücktreten (Strg+Q)
+Do you want to retire?	Möchten Sie zurücktreten?
+Retire from this game? All progress since your last save will be lost.	Aus diesem Spiel zurücktreten? Alles seit dem letzten Speichern geht verloren.
+Yes, retire from this game	Ja, aus diesem Spiel zurücktreten
+No, let me keep playing	Nein, ich spiele weiter

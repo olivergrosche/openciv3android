@@ -11,7 +11,7 @@ git diff android...upstream/Development --stat -- C7/Game.cs C7/UIElements C7Eng
 grep Godot.NET.Sdk C7/C7.csproj; git show upstream/Development:C7/C7.csproj | grep Godot.NET.Sdk
 ```
 
-If the Godot version changes, read "Godot version change" below first. Releases are tagged (`v0.3-dutch-preview-1`). To follow a release instead of `Development`, rebase onto the tag.
+If the Godot version changes, read "Godot version change" below first. Releases are tagged (`v0.3-dutch-2`, `gh release list -R C7-Game/OpenCiv3`). Since November 2026 the branch follows the releases (android-4 is on `v0.3-dutch-2`): rebase onto the newest tag instead of `upstream/Development` unless a fix from `Development` is needed. The scenario check in step 4 also takes a save (`.json`) in place of the `.biq`, to see that saves still load.
 
 ## 2. Rebase
 
