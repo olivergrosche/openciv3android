@@ -84,7 +84,7 @@ Push as GitHub user olivergrosche (`gh auth status`).
 
 ## 6. Release
 
-Releases are named `android-N` (android-1 to android-3 in October 2026).
+Releases are named `android-N` (android-1 to android-3 in October 2026, android-4 in November 2026).
 
 1. In the Android preset of `C7/export_presets.cfg`, raise `version/code` by one and set `version/name="android-N (OpenCiv3 <upstream version>)"`. Commit as "Release android-N".
 2. `android-port/scripts/build-apk.sh`. The APK is signed with `openciv3android.keystore`; a build with any other key cannot update installed copies.
